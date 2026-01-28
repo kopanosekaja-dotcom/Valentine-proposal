@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>💌 Valentine Proposal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #fff;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.4);
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      width: 80%;
+      margin: 10px 0;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    button {
+      background: #ff4b5c;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .heart {
+      font-size: 50px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>💘 Secret Valentine Page 💘</h1>
+    <p>Enter the secret code to unlock your message</p>
+
+    <input type="password" id="code" placeholder="Enter code..." />
+    <br />
+    <button onclick="checkCode()">Unlock 💌</button>
+
+    <div id="message" class="hidden">
+      <p class="heart">❤️</p>
+      <h2>Hey My Valentine 🌹</h2>
+      <p>
+        From the day we met (17/07), my world changed in the best way.<br><br>
+        I just want to ask you one thing...
+      </p>
+      <h2>Will you be my Valentine? 💕</h2>
+    </div>
+  </div>
+
+  <script>
+    function checkCode() {
+      const input = document.getElementById("code").value;
+      if (input === "1707") {
+        document.getElementById("message").classList.remove("hidden");
+      } else {
+        alert("Wrong code 😅 Try again!");
+      }
+    }
+  </script>
+</body>
+</html>
